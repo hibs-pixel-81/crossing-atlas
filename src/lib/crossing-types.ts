@@ -30,7 +30,12 @@ function has(tags: OsmTags, key: string): boolean {
  * 4. bridge=* (not "no"), or wildlife_crossing is one of
  *    bridge|green_bridge|ecoduct|overpass|livestock_overpass  → overpass
  * 5. tunnel=* (not "no")                                      → underpass
- * 6. anything else                                            → unspecified
+ * 6. layer above 0 (sits above the road)                      → overpass
+ * 7. layer below 0 (sits below the road)                      → underpass
+ * 8. anything else                                            → unspecified
+ *
+ * Rules 6–7 are an inference, not an explicit tag: they rescue crossings such as
+ * Wallis Annenberg (layer=2) and Zanderij Crailoo (layer=1) that have no bridge tag.
  */
 const OVERPASS_VALUES = new Set([
   "bridge",
@@ -50,6 +55,10 @@ export function classifyCrossing(tags: OsmTags): CrossingType {
   }
   if (has(tags, "bridge") || OVERPASS_VALUES.has(wc)) return "overpass";
   if (has(tags, "tunnel")) return "underpass";
+
+  const layer = Number.parseFloat(tags["layer"] ?? ""); // tolerates values like "-1."
+  if (layer > 0) return "overpass";
+  if (layer < 0) return "underpass";
   return "unspecified";
 }
 
