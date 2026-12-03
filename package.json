@@ -2,11 +2,14 @@
   "name": "crossing-atlas",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "data:crossings": "node scripts/fetch-crossings.ts",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "next": "16.5.0",
