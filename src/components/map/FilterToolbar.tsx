@@ -110,7 +110,7 @@ export function FilterToolbar({
                   autoComplete="off"
                   aria-invalid={notFound}
                   aria-describedby={notFound ? `${listId}-error` : undefined}
-                  className="h-11 w-full rounded-pill border border-border-control bg-surface-raised pr-14 pl-6 text-lead transition-state placeholder:font-light placeholder:text-text-placeholder focus:border-accent-default"
+                  className="h-10 w-full rounded-pill border border-border-control bg-surface-raised pr-14 pl-6 text-lead transition-state placeholder:font-light placeholder:text-text-placeholder focus:border-accent-default"
                 />
                 <datalist id={listId}>
                   {CONTINENTS.map((c) => (
@@ -120,7 +120,7 @@ export function FilterToolbar({
                 <button
                   type="submit"
                   aria-label="Search"
-                  className="press absolute top-1/2 right-1 grid size-9 -translate-y-1/2 place-items-center rounded-pill text-text-primary transition-state hover:bg-surface-sunken"
+                  className="press absolute top-1/2 right-1 grid size-8 -translate-y-1/2 place-items-center rounded-pill text-text-primary transition-state hover:bg-surface-sunken"
                 >
                   <Icon name="search" />
                 </button>
