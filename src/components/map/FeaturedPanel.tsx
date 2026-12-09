@@ -40,7 +40,7 @@ export function FeaturedPanel({ crossing, position, total, onPrev, onNext, onClo
   return (
     <aside
       aria-label="Featured crossing"
-      className="flex h-full w-panel animate-enter-left flex-col gap-8 overflow-x-hidden overflow-y-auto rounded-br-panel bg-surface-page px-[30px] pt-9 pb-5 shadow-panel"
+      className="flex h-full w-panel animate-panel-in flex-col gap-8 overflow-x-hidden overflow-y-auto rounded-br-panel bg-surface-page px-[30px] pt-9 pb-5 shadow-panel"
     >
       <nav aria-label="Featured crossings" className="flex items-center justify-between text-label">
         <button type="button" onClick={onPrev} className="flex items-center gap-1 transition-state hover:text-accent-default">
@@ -68,7 +68,7 @@ export function FeaturedPanel({ crossing, position, total, onPrev, onNext, onClo
                 alt=""
                 fill
                 sizes="490px"
-                className="object-cover"
+                className="animate-image-in object-cover"
                 style={{ objectPosition: photo.position }}
               />
             )}

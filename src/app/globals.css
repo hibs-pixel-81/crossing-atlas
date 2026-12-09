@@ -101,15 +101,16 @@
   --shadow-animal-card: 0 2.6px 7.8px 2.6px rgb(0 0 0 / 0.15), 0 1.3px 2.6px 0 rgb(0 0 0 / 0.3);
 
   /*
-   * Motion (picked in the motion picker, 2026-12-05): the Gentle preset.
-   * state - hover color, press shrink, pill check, tooltip, fades incl. Prev / Next (300ms)
-   * enter - things that move in: side panel, side tab, toolbar, tab bar (500ms)
+   * Motion easings (durations are in :root below). Entrances ease out: they arrive fast
+   * and settle. Changes to things already on screen (hover colors, the nav bar, the
+   * filter toolbar, map camera) ease in and out.
    */
-  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
-  --ease-enter: cubic-bezier(0.25, 0.8, 0.25, 1);
-  --animate-enter-left: enter-left var(--duration-enter) var(--ease-enter) both;
-  --animate-fade-in: fade-in var(--duration-state) var(--ease-standard) both;
-  --animate-rise-in: rise-in var(--duration-state) var(--ease-standard) both;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.42, 0, 0.58, 1);
+  --animate-panel-in: enter-left var(--duration-panel) var(--ease-out) both;
+  --animate-fade-in: fade-in var(--duration-panel) var(--ease-out) both;
+  --animate-tooltip-in: fade-in var(--duration-tooltip) var(--ease-out) both;
+  --animate-image-in: image-in var(--duration-image) var(--ease-out) both;
   --animate-shimmer: shimmer 1.4s linear infinite;
 
   /*
@@ -225,7 +226,7 @@
   box-shadow: 2px 2px 4px rgb(0 0 0 / 0.16);
   font-family: var(--font-sans);
   color: var(--color-text-primary);
-  animation: var(--animate-rise-in);
+  animation: var(--animate-tooltip-in);
 }
 .atlas-popup .maplibregl-popup-tip {
   display: none;
@@ -277,8 +278,8 @@
   font-weight: var(--font-weight-bold);
   cursor: pointer;
   transition-property: color, background-color, scale;
-  transition-duration: var(--duration-state);
-  transition-timing-function: var(--ease-standard);
+  transition-duration: var(--duration-hover);
+  transition-timing-function: var(--ease-in-out);
 }
 .atlas-tooltip__button:hover {
   /* Same as the site's green Button hover. */
@@ -288,17 +289,34 @@
   scale: 0.96;
 }
 
-/* Motion durations (not a Tailwind namespace, so plain custom properties). */
+/*
+ * Motion language (2026-12-09). Durations aren't a Tailwind namespace, so they are plain
+ * custom properties; src/lib/motion.ts reads the ones the map and count-ups need.
+ */
 :root {
-  --duration-state: 300ms;
-  --duration-enter: 500ms;
+  --duration-tooltip: 120ms; /* map tooltip: opacity only */
+  --duration-hover: 150ms; /* hover and press: color, background, border */
+  --duration-indicator: 200ms; /* nav bar slides and resizes to the current tab */
+  --duration-marker: 200ms; /* map marker selection: scale and halo */
+  --duration-panel: 300ms; /* side panel, side tab, filter toolbar, small notices */
+  --duration-section: 450ms; /* slide content entering */
+  --duration-image: 600ms; /* photo reveal */
+  --duration-camera-step: 600ms; /* map zoom buttons and cluster clicks */
+  --duration-camera: 800ms; /* map camera flights: to a crossing, a continent, the world */
+  --duration-camera-intro: 1000ms; /* the map's opening zoom */
+  --duration-count: 1000ms; /* statistics count-up */
+
+  /* Movement distance for entrances: 12-24px, never more. */
+  --motion-distance-sm: 12px;
+  --motion-distance-md: 16px;
+  --motion-distance-lg: 24px;
 }
 
 /* Short slide and fade from the left (side panel, side tab). */
 @keyframes enter-left {
   from {
     opacity: 0;
-    transform: translateX(-16px);
+    transform: translateX(calc(-1 * var(--motion-distance-md)));
   }
 }
 @keyframes fade-in {
@@ -306,11 +324,23 @@
     opacity: 0;
   }
 }
-/* Tooltip: floats up 6px as it appears. */
+/* Content rising into place (distance set per use). */
 @keyframes rise-in {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(var(--rise, var(--motion-distance-md)));
+  }
+}
+/* Photos: fade up from the dark slide, settling from a slight zoom. */
+@keyframes photo-in {
+  from {
+    opacity: 0;
+    scale: 1.04;
+  }
+}
+@keyframes image-in {
+  from {
+    opacity: 0;
   }
 }
 /* Loading placeholders: a sheen moving right to left. */
@@ -326,8 +356,8 @@
 /* Every interactive state change (hover, press, select, focus) uses this. */
 @utility transition-state {
   transition-property: color, background-color, border-color, outline-color, box-shadow, opacity, transform, scale, filter, width, margin;
-  transition-duration: var(--duration-state);
-  transition-timing-function: var(--ease-standard);
+  transition-duration: var(--duration-hover);
+  transition-timing-function: var(--ease-in-out);
 }
 
 /* Press feedback for buttons, pills and icon buttons (not text links): shrink to 96%. */
@@ -343,6 +373,7 @@
   *::before,
   *::after {
     animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 1ms !important;
   }
@@ -359,3 +390,60 @@
   backdrop-filter: blur(var(--scrim-blur, 10px));
   mask-image: linear-gradient(to bottom, transparent var(--scrim-blur-start, 10.4%), #000 100%);
 }
+
+/*
+ * Slide entrances. Each slide gets data-inview the first time it is mostly on screen
+ * (IntroSlides; the first slide has it from the server, so the hero plays without
+ * waiting for JavaScript). Elements opt in with data-reveal and an optional
+ * --reveal-delay, and each section uses its own kinds so they don't all move alike:
+ *   photo        Start Here: the photo fades up from a slight zoom
+ *   image        By The Numbers: the map image fades in
+ *   rise         a headline or action lifts into place
+ *   fade         supporting text fades in where it is
+ *   card         Why / Proof: a card fades in, lifting a little
+ *   illustration Why: the drawing rises inside its card after the card appears
+ * Without JavaScript nothing is hidden. Nothing blocks clicks or scrolling meanwhile.
+ */
+[data-reveal] {
+  animation-delay: var(--reveal-delay, 0ms);
+  animation-fill-mode: both;
+}
+@media (scripting: enabled) {
+  [data-slide]:not([data-inview]) [data-reveal] {
+    opacity: 0;
+  }
+}
+[data-inview] [data-reveal="photo"] {
+  animation-name: photo-in;
+  animation-duration: var(--duration-image);
+  animation-timing-function: var(--ease-out);
+}
+[data-inview] [data-reveal="image"] {
+  animation-name: image-in;
+  animation-duration: var(--duration-image);
+  animation-timing-function: var(--ease-out);
+}
+[data-inview] [data-reveal="rise"] {
+  --rise: var(--motion-distance-md);
+  animation-name: rise-in;
+  animation-duration: var(--duration-section);
+  animation-timing-function: var(--ease-out);
+}
+[data-inview] [data-reveal="fade"] {
+  animation-name: fade-in;
+  animation-duration: var(--duration-section);
+  animation-timing-function: var(--ease-out);
+}
+[data-inview] [data-reveal="card"] {
+  --rise: var(--motion-distance-sm);
+  animation-name: rise-in;
+  animation-duration: var(--duration-section);
+  animation-timing-function: var(--ease-out);
+}
+[data-inview] [data-reveal="illustration"] {
+  --rise: var(--motion-distance-lg);
+  animation-name: rise-in;
+  animation-duration: var(--duration-section);
+  animation-timing-function: var(--ease-out);
+}
+

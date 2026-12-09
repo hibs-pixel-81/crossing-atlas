@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
+import { revealDelay } from "@/lib/motion";
 
 export type SlidePhoto = {
   /** Cropped to the Figma frame (1460 × 1020) so object-cover shows the same framing. */
@@ -27,15 +28,22 @@ type PhotoSlideProps = {
   /** Null until a photo is chosen; a near-black ground stands in. */
   photo: SlidePhoto | null;
   scrim: SlideScrim;
+  /**
+   * How the photo enters the first time the slide is on screen: "photo" fades up from a
+   * slight zoom (Start Here's photographic reveal); "image" only fades in (the map image).
+   */
+  reveal?: "photo" | "image";
   children: ReactNode;
 };
 
 /** A full-bleed photo slide with text over a blurred bottom scrim (Figma: Photos section). */
-export function PhotoSlide({ photo, scrim, children }: PhotoSlideProps) {
+export function PhotoSlide({ photo, scrim, reveal = "photo", children }: PhotoSlideProps) {
   return (
     <div className="relative flex h-full flex-col justify-end bg-surface-photo text-text-inverse">
       {photo && (
-        <Image src={photo.src} alt={photo.alt} fill priority sizes="100vw" className="object-cover" />
+        <div data-reveal={reveal} className="absolute inset-0">
+          <Image src={photo.src} alt={photo.alt} fill priority sizes="100vw" className="object-cover" />
+        </div>
       )}
       <div
         aria-hidden="true"
@@ -58,7 +66,7 @@ export function PhotoSlide({ photo, scrim, children }: PhotoSlideProps) {
         />
       </div>
       {photo && (
-        <p className="absolute top-9 right-9 text-eyebrow text-text-inverse/90 italic">{photo.credit}</p>
+        <p data-reveal="fade" style={revealDelay(400)} className="absolute top-9 right-9 text-eyebrow text-text-inverse/90 italic">{photo.credit}</p>
       )}
       {/* Each slide sets its own text widths, from its Figma frame. */}
       <div className="relative flex flex-col gap-8 px-gutter pb-[150px]">{children}</div>

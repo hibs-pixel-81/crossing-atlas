@@ -13,10 +13,13 @@ import {
 import { useEffect, useImperativeHandle, useLayoutEffect, useRef, type Ref } from "react";
 import { TYPE_LABELS } from "@/lib/crossing-types";
 import { MAP_WORKER_URL, type CrossingFeature } from "@/lib/map-data";
+import { durationMs, easeInOut, easeOut } from "@/lib/motion";
+import { FEATURED_RING_VAR } from "@/lib/marker-shapes";
 import {
   CLUSTER_IMAGE_PREFIX,
   FEATURED_IMAGE,
   FEATURED_SELECTED_IMAGE,
+  FEATURED_SELECTED_SCALE_FROM,
   addClusterImage,
   addMarkerImages,
   iconPixelRatio,
@@ -31,6 +34,16 @@ setWorkerUrl(MAP_WORKER_URL);
 
 /** Figma map frames open on North America. */
 export const INITIAL_VIEW = { center: [-97, 40] as [number, number], zoom: 3.3 };
+
+/** The map opens this much further out and settles in to INITIAL_VIEW as the markers appear. */
+const INTRO_ZOOM_OUT = 0.8;
+
+/** Halo behind the selected featured marker (px). */
+const HALO_RADIUS = 20;
+const HALO_OPACITY = 0.22;
+
+/** Camera options shared by every move: the token's duration, eased in and out. */
+const camera = (name: "camera" | "camera-step") => ({ duration: durationMs(name), easing: easeInOut });
 
 export type MapHandle = {
   fitTo: (features: CrossingFeature[]) => void;
@@ -131,7 +144,7 @@ export function MapCanvas({
         if (!map || features.length === 0) return;
         const bounds = new LngLatBounds();
         for (const f of features) bounds.extend(f.geometry.coordinates);
-        map.fitBounds(bounds, { padding: padding(), maxZoom: 9, duration: 900 });
+        map.fitBounds(bounds, { padding: padding(), maxZoom: 9, ...camera("camera") });
       },
       flyTo(coordinates) {
         const map = mapRef.current;
@@ -140,13 +153,13 @@ export function MapCanvas({
           center: coordinates,
           zoom: Math.max(map.getZoom(), 9),
           padding: { top: 0, bottom: 0, right: 0, left: insetRef.current },
-          duration: 1200,
+          ...camera("camera"),
         });
       },
-      zoomIn: () => mapRef.current?.zoomIn(),
-      zoomOut: () => mapRef.current?.zoomOut(),
+      zoomIn: () => mapRef.current?.zoomIn(camera("camera-step")),
+      zoomOut: () => mapRef.current?.zoomOut(camera("camera-step")),
       resetView: () =>
-        mapRef.current?.flyTo({ ...INITIAL_VIEW, padding: { top: 0, bottom: 0, right: 0, left: 0 } }),
+        mapRef.current?.flyTo({ ...INITIAL_VIEW, padding: { top: 0, bottom: 0, right: 0, left: 0 }, ...camera("camera") }),
       getCenter: () => {
         const c = mapRef.current?.getCenter();
         return c ? [c.lng, c.lat] : INITIAL_VIEW.center;
@@ -159,11 +172,12 @@ export function MapCanvas({
     const container = containerRef.current;
     if (!container) return;
 
+    const introDuration = durationMs("camera-intro");
     const map = new MapLibreMap({
       container,
       style: STYLE_URL,
       center: INITIAL_VIEW.center,
-      zoom: INITIAL_VIEW.zoom,
+      zoom: introDuration ? INITIAL_VIEW.zoom - INTRO_ZOOM_OUT : INITIAL_VIEW.zoom,
       attributionControl: { compact: false },
       dragRotate: false,
       pitchWithRotate: false,
@@ -205,6 +219,14 @@ export function MapCanvas({
       });
       map.addSource("featured", { type: "geojson", data: toCollection(latest.current.featured) });
 
+      // Markers start transparent and fade in once the map has drawn (see below):
+      // clusters and plain crossings first, featured crossings just after.
+      const reveal = durationMs("image");
+      const hidden = (delay: number) => ({
+        "icon-opacity": 0,
+        "icon-opacity-transition": { duration: reveal, delay },
+      });
+
       map.addLayer({
         id: "clusters",
         type: "symbol",
@@ -215,6 +237,7 @@ export function MapCanvas({
           "icon-allow-overlap": true,
           "icon-ignore-placement": true,
         },
+        paint: hidden(0),
       });
       map.addLayer({
         id: "crossing-points",
@@ -226,6 +249,19 @@ export function MapCanvas({
           "icon-allow-overlap": true,
           "icon-ignore-placement": true,
         },
+        paint: hidden(0),
+      });
+      // A soft halo behind the selected featured marker; it grows in on selection.
+      map.addLayer({
+        id: "featured-halo",
+        type: "circle",
+        source: "featured",
+        filter: ["==", ["get", "id"], latest.current.selectedId ?? ""],
+        paint: {
+          "circle-color": getComputedStyle(document.documentElement).getPropertyValue(FEATURED_RING_VAR).trim(),
+          "circle-radius": HALO_RADIUS,
+          "circle-opacity": HALO_OPACITY,
+        },
       });
       map.addLayer({
         id: "featured-points",
@@ -236,7 +272,16 @@ export function MapCanvas({
           "icon-allow-overlap": true,
           "icon-ignore-placement": true,
           "symbol-sort-key": ["case", ["==", ["get", "id"], latest.current.selectedId ?? ""], 1, 0],
+          "icon-size": 1,
         },
+        paint: hidden(reveal / 2),
+      });
+
+      // Geographic zoom and marker reveal: once the first frame is drawn, the markers fade
+      // in while the camera settles from slightly further out onto the opening view.
+      map.once("render", () => {
+        for (const id of ["clusters", "crossing-points", "featured-points"]) map.setPaintProperty(id, "icon-opacity", 1);
+        if (introDuration) map.easeTo({ zoom: INITIAL_VIEW.zoom, duration: introDuration, easing: easeInOut });
       });
 
       const tooltip = new Popup({
@@ -326,6 +371,7 @@ export function MapCanvas({
           map.easeTo({
             center: (f.geometry as unknown as { coordinates: [number, number] }).coordinates,
             zoom,
+            ...camera("camera-step"),
           });
         }
       });
@@ -351,13 +397,36 @@ export function MapCanvas({
     map.getSource<GeoJSONSource>("featured")?.setData(toCollection(featured));
   }, [crossings, featured]);
 
-  // Swap the selected featured marker to its larger image.
+  // Swap the selected featured marker to its larger image, scaling it up from its
+  // resting size while its halo grows in (map marker selection).
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !readyRef.current || !map.getLayer("featured-points")) return;
     const isSelected: ExpressionSpecification = ["==", ["get", "id"], selectedId ?? ""];
     map.setLayoutProperty("featured-points", "icon-image", ["case", isSelected, FEATURED_SELECTED_IMAGE, FEATURED_IMAGE]);
     map.setLayoutProperty("featured-points", "symbol-sort-key", ["case", isSelected, 1, 0]);
+    map.setFilter("featured-halo", isSelected);
+
+    const draw = (t: number) => {
+      const scale = FEATURED_SELECTED_SCALE_FROM + (1 - FEATURED_SELECTED_SCALE_FROM) * t;
+      map.setLayoutProperty("featured-points", "icon-size", ["case", isSelected, scale, 1]);
+      map.setPaintProperty("featured-halo", "circle-radius", HALO_RADIUS * t);
+      map.setPaintProperty("featured-halo", "circle-opacity", HALO_OPACITY * t);
+    };
+    const duration = durationMs("marker");
+    if (!selectedId || duration === 0) {
+      draw(1);
+      return;
+    }
+    let frame = 0;
+    const start = performance.now();
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / duration);
+      draw(easeOut(t));
+      if (t < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
   }, [selectedId]);
 
   // maplibre-gl.css (unlayered) sets .maplibregl-map to position: relative, which

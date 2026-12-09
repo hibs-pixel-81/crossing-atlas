@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { SectionId } from "@/lib/site";
 import { SiteHeader } from "../SiteHeader";
+import { revealDelay } from "@/lib/motion";
 import { Icon } from "../ui/Icon";
 
 export type Slide = {
@@ -28,6 +29,8 @@ export function IntroSlides({ slides }: { slides: Slide[] }) {
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
+            // Plays the slide's entrance (globals.css, data-reveal); once only.
+            entry.target.setAttribute("data-inview", "");
             const slide = slides.find((s) => s.id === entry.target.id);
             if (slide) setActive(slide.section);
           }
@@ -57,6 +60,8 @@ export function IntroSlides({ slides }: { slides: Slide[] }) {
             key={slide.id}
             id={slide.id}
             data-slide
+            // The first slide plays its entrance straight from the server HTML.
+            data-inview={i === 0 ? "" : undefined}
             className="relative h-full snap-start snap-always overflow-hidden"
           >
             {slide.content}
@@ -65,6 +70,8 @@ export function IntroSlides({ slides }: { slides: Slide[] }) {
                 type="button"
                 onClick={() => goTo(i + 1)}
                 aria-label="Next section"
+                data-reveal="rise"
+                style={revealDelay(600)}
                 className="absolute bottom-10 left-1/2 z-10 grid size-12 -translate-x-1/2 place-items-center rounded-pill text-text-inverse transition-state press hover:bg-white/15"
               >
                 <Icon name="chevronDown" size={36} />

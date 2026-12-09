@@ -12,6 +12,9 @@ import { FEATURED_RING_VAR, markerColorVar, markerSize, markerSvg, type MarkerKi
 const FEATURED_SIZE = 20;
 const FEATURED_SELECTED_SIZE = 27;
 
+/** A newly selected featured marker starts at its resting size and scales up from there. */
+export const FEATURED_SELECTED_SCALE_FROM = FEATURED_SIZE / FEATURED_SELECTED_SIZE;
+
 export const FEATURED_IMAGE = "marker-featured";
 export const FEATURED_SELECTED_IMAGE = "marker-featured-selected";
 export const CLUSTER_IMAGE_PREFIX = "cluster-";

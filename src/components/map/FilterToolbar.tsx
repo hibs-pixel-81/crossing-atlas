@@ -29,7 +29,7 @@ const MAX_NARROW = "max-w-[calc(100cqw-var(--spacing-panel)-59px)]";
  * One pill shell holds both states and morphs its width between them, growing
  * leftward from its right edge; the new contents fade in once it is mostly there.
  */
-const CONTENT_IN = "animate-fade-in [animation-delay:calc(var(--duration-state)*0.6)]";
+const CONTENT_IN = "animate-fade-in [animation-delay:calc(var(--duration-panel)*0.6)]";
 export function FilterToolbar({
   expanded,
   onExpandedChange,
@@ -72,7 +72,7 @@ export function FilterToolbar({
   return (
     <div className="relative">
       <div
-        className={`${FLOAT} flex h-14 justify-end overflow-hidden transition-[width] duration-(--duration-enter) ease-enter`}
+        className={`${FLOAT} flex h-14 justify-end overflow-hidden transition-[width] duration-(--duration-panel) ease-in-out`}
         style={{ width }}
       >
         <div ref={contentRef} className={`flex h-full w-max shrink-0 items-center ${narrow ? MAX_NARROW : MAX_WIDE}`}>

@@ -135,7 +135,7 @@ export function SiteHeader({ layout, active, onNavigate }: SiteHeaderProps) {
           aria-hidden="true"
           className={[
             "absolute bottom-0 left-0 h-[3px] rounded-t-full bg-accent-default",
-            glide ? "transition-[translate,width,opacity] duration-(--duration-enter) ease-enter" : "",
+            glide ? "transition-[translate,width,opacity] duration-(--duration-indicator) ease-in-out" : "",
             bar ? "opacity-100" : "opacity-0",
           ].join(" ")}
           style={bar ? { width: bar.width, translate: `${bar.left}px 0` } : undefined}

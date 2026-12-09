@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
+import { revealDelay } from "@/lib/motion";
 
 /** Scroll distance (px) over which the text fades out once the cards start moving left. */
 const FADE_DISTANCE = 160;
@@ -26,7 +27,7 @@ export function AnimalGroupRail({ text, children }: AnimalGroupRailProps) {
 
   return (
     <>
-      <div ref={textRef} className="absolute top-[69%] left-gutter max-w-[522px]">
+      <div ref={textRef} data-reveal="fade" style={revealDelay(150)} className="absolute top-[69%] left-gutter max-w-[522px]">
         {text}
       </div>
       <ul

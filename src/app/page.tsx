@@ -1,9 +1,11 @@
+import { CountUp } from "@/components/intro/CountUp";
 import { AnimalGroupCard } from "@/components/intro/AnimalGroupCard";
 import { AnimalGroupRail } from "@/components/intro/AnimalGroupRail";
 import { DataCard } from "@/components/intro/DataCard";
 import { IntroSlides, type Slide } from "@/components/intro/IntroSlides";
 import { PhotoSlide, type SlidePhoto, type SlideScrim } from "@/components/intro/PhotoSlide";
 import { ANIMAL_GROUPS } from "@/lib/animal-groups";
+import { revealDelay } from "@/lib/motion";
 import { FEATURED_COUNT, MAPPED_CROSSINGS } from "@/lib/site";
 
 /** Species named as targets across 340 documented crossings (Saving Nature database; see the site copy). */
@@ -101,10 +103,10 @@ const slides: Slide[] = [
     section: "start",
     content: (
       <PhotoSlide photo={PHOTOS.reindeer} scrim={SCRIMS.reindeer}>
-        <h1 className="max-w-[1354px] font-display text-display-xl">
+        <h1 data-reveal="rise" style={revealDelay(200)} className="max-w-[1354px] font-display text-display-xl">
           Somewhere, a family of reindeer is walking over lanes of traffic.
         </h1>
-        <div className="flex max-w-[1065px] flex-col gap-6 text-lead font-light">
+        <div data-reveal="fade" style={revealDelay(350)} className="flex max-w-[1065px] flex-col gap-6 text-lead font-light">
           <p>
             Hey, I&apos;m Bora, a designer who&apos;s been building things to get better at AI stuff. Then I came
             across this{" "}
@@ -127,8 +129,10 @@ const slides: Slide[] = [
     section: "start",
     content: (
       <PhotoSlide photo={PHOTOS.road} scrim={SCRIMS.road}>
-        <h2 className="max-w-[1065px] font-display text-display-xl">Roads cut habitats in two.</h2>
-        <div className="flex max-w-[1065px] flex-col gap-6 text-lead">
+        <h2 data-reveal="rise" style={revealDelay(200)} className="max-w-[1065px] font-display text-display-xl">
+          Roads cut habitats in two.
+        </h2>
+        <div data-reveal="fade" style={revealDelay(350)} className="flex max-w-[1065px] flex-col gap-6 text-lead">
           <p>
             Animals that try to cross die on them, and animals that stay put get cut off from food, territory and
             mates. Wildlife crossings are the fix: bridges, tunnels and rope lines built so animals can cross a road
@@ -147,10 +151,12 @@ const slides: Slide[] = [
     id: "numbers",
     section: "numbers",
     content: (
-      <PhotoSlide photo={PHOTOS.numbers} scrim={SCRIMS.numbers}>
+      <PhotoSlide photo={PHOTOS.numbers} scrim={SCRIMS.numbers} reveal="image">
         <div className="flex max-w-[1142px] flex-col gap-7.5">
-          <h2 className="font-display text-display-xl">{mapped} Crossings on the map.</h2>
-          <div className="flex flex-col gap-5.5 text-lead tracking-slight">
+          <h2 data-reveal="fade" className="font-display text-display-xl">
+            <CountUp value={mapped} /> Crossings on the map.
+          </h2>
+          <div data-reveal="fade" style={revealDelay(300)} className="flex flex-col gap-5.5 text-lead tracking-slight">
             <p>
               That&apos;s how many wildlife crossings volunteers have mapped in OpenStreetMap so far. 89% are in
               Europe, where countries like the Netherlands have been building wildlife crossings since the 1980s. The
@@ -178,7 +184,7 @@ const slides: Slide[] = [
             }}
           />
         </div>
-        <h2 className="absolute top-[18.8%] left-gutter max-w-[1054px] font-display text-headline text-text-display">
+        <h2 data-reveal="fade" className="absolute top-[18.8%] left-gutter max-w-[1054px] font-display text-headline text-text-display">
           {SPECIES_COUNT} Species. Built for safety. Built for survival.
         </h2>
         <AnimalGroupRail
@@ -193,8 +199,8 @@ const slides: Slide[] = [
             </p>
           }
         >
-          {ANIMAL_GROUPS.map((g) => (
-            <AnimalGroupCard key={g.slug} group={g} />
+          {ANIMAL_GROUPS.map((g, i) => (
+            <AnimalGroupCard key={g.slug} group={g} index={i} />
           ))}
         </AnimalGroupRail>
       </div>
@@ -205,10 +211,12 @@ const slides: Slide[] = [
     section: "proof",
     content: (
       <div className="flex h-full flex-col justify-center gap-10 bg-surface-page px-margin">
-        <h2 className="font-display text-display-lg">Proof it works</h2>
+        <h2 data-reveal="fade" className="font-display text-display-lg">
+          Proof it works
+        </h2>
         <ul className="grid grid-cols-3 gap-6">
-          {OUTCOMES.map((o) => (
-            <DataCard key={o.title} {...o} />
+          {OUTCOMES.map((o, i) => (
+            <DataCard key={o.title} {...o} index={i} />
           ))}
         </ul>
       </div>
