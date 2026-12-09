@@ -1,0 +1,720 @@
+{
+  "status": "DRAFT — every entry needs Bora's review before commit",
+  "crossings": {
+    "relation/22582499": {
+      "name": "Wallis Annenberg Wildlife Crossing",
+      "place": "Over US 101 at Liberty Canyon, Agoura Hills, California, USA",
+      "type": "overpass",
+      "continent": "North America",
+      "yearOpened": "December 2, 2026",
+      "whyBuilt": "The Santa Monica Mountains' mountain lions are boxed in by freeways and the Pacific, so young males can't leave and new cats can't arrive. Their genetic diversity is among the lowest documented for mountain lions outside Florida.",
+      "impact": "Just opened. The bridge spans all 10 lanes of the 101 and restores about 13 acres of habitat. Of more than 30 lions the National Park Service tracked over a decade, only one made it across this freeway.",
+      "facts": [
+        {
+          "text": "P-22, the Griffith Park cougar who crossed two freeways and never found a mate, became the face of the campaign.",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Wallis_Annenberg_Wildlife_Crossing"
+        }
+      ],
+      "sources": [
+        {
+          "label": "LAist",
+          "url": "https://laist.com/news/climate-environment/wallis-annenberg-wildlife-crossing-opening-101-freeway-agoura-hills"
+        },
+        {
+          "label": "National Park Service",
+          "url": "https://www.nps.gov/samo/learn/news/more-than-25-years-of-wildlife-research-has-supported-the-need-for-the-wallis-annenberg-wildlife-crossing.htm"
+        },
+        {
+          "label": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Wallis_Annenberg_Wildlife_Crossing"
+        }
+      ],
+      "photo": {
+        "src": "/images/featured/wallis-annenberg-2025.jpg",
+        "author": "Office of the Governor of California",
+        "license": "gov.ca.gov",
+        "licenseUrl": "",
+        "sourceUrl": "https://www.gov.ca.gov/2025/06/25/california-enters-final-phase-of-construction-on-worlds-largest-wildlife-crossing/"
+      },
+      "review": [
+        "Size and cost conflict across sources (210 or 250 ft long; $87M–$114M), so both are left out.",
+        "Photo is from a news or agency page, not an open license; permission to reuse is not confirmed.",
+        "Annenberg photo: the Governor's release gives no photographer."
+      ]
+    },
+    "way/882996783": {
+      "name": "Banff Wildlife Crossings",
+      "place": "Trans-Canada Highway, Banff National Park, Alberta, Canada",
+      "type": "overpass",
+      "continent": "North America",
+      "yearOpened": "Built in stages since the 1980s",
+      "whyBuilt": "The highway sliced the park in two and was killing elk, deer and bears. Parks Canada fenced the road and added 44 crossings, six overpasses and 38 underpasses, so animals could cross safely.",
+      "impact": "Collisions are down more than 80%, and nearly 90% for hoofed animals. Cameras counted 165,734 animal crossings through 2016, by species including grizzly bears, wolves, cougars and wolverines.",
+      "facts": [
+        {
+          "text": "Grizzlies took up to five years to start using the crossings. Now they're regulars.",
+          "sourceUrl": "https://parks.canada.ca/pn-np/ab/banff/nature/conservation/transport/tch-rtc/passages-crossings"
+        }
+      ],
+      "sources": [
+        {
+          "label": "The Wildlife Society",
+          "url": "https://wildlife.org/highway-crossings-benefit-banff-wildlife/"
+        },
+        {
+          "label": "Parks Canada",
+          "url": "https://parks.canada.ca/pn-np/ab/banff/nature/conservation/transport/tch-rtc/passages-crossings"
+        }
+      ],
+      "photo": {
+        "src": "/images/featured/banff-highway-1.jpg",
+        "author": "Milan Suvajac",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Banff-National-Park_AB_Highway-1_2022-09-25_(27).jpg",
+        "position": "50% 100%"
+      },
+      "review": []
+    },
+    "manual/i25-greenland": {
+      "name": "I-25 Greenland Wildlife Overpass",
+      "place": "Interstate 25 near Larkspur, Douglas County, Colorado, USA",
+      "type": "overpass",
+      "continent": "North America",
+      "coordinates": [
+        -104.862,
+        39.188
+      ],
+      "yearOpened": "December 2025",
+      "whyBuilt": "Elk and pronghorn herds on each side of I-25 had been cut off for decades. Both avoid tunnels, so they needed a wide, open bridge.",
+      "impact": "At 200 by 209 feet, it's North America's largest wildlife overpass by area. Five underpasses and fencing on the same corridor cut wildlife crashes by 85% in their first two years.",
+      "facts": [
+        {
+          "text": "It covers more ground than the Annenberg crossing, though the California bridge is longer.",
+          "sourceUrl": "https://www.cbsnews.com/colorado/news/largest-wildlife-overpass-north-america-opens-colorado"
+        }
+      ],
+      "sources": [
+        {
+          "label": "CDOT",
+          "url": "https://www.codot.gov/news/2025/december/i25-greenland-wildlife-overpass-complete"
+        },
+        {
+          "label": "CBS Colorado",
+          "url": "https://www.cbsnews.com/colorado/news/largest-wildlife-overpass-north-america-opens-colorado"
+        }
+      ],
+      "photo": {
+        "src": "/images/featured/i25-greenland.jpg",
+        "author": "Colorado Department of Transportation",
+        "license": "via Denver7",
+        "licenseUrl": "",
+        "sourceUrl": "https://www.denver7.com/traffic/traffic-news/largest-wildlife-overpass-in-north-america-opens-in-douglas-county"
+      },
+      "review": [
+        "Not in OpenStreetMap. Coordinates are approximate: confirm the exact spot.",
+        "Photo is from a news or agency page, not an open license; permission to reuse is not confirmed."
+      ]
+    },
+    "way/1295602114": {
+      "name": "I-70 & Genesee Wildlife Underpass",
+      "place": "Interstate 70 between the Lookout Mountain and Genesee exits, Colorado, USA",
+      "type": "underpass",
+      "continent": "North America",
+      "yearOpened": "June 2024",
+      "whyBuilt": "This spot had the most wildlife-vehicle collisions on I-70 east of the Eisenhower Tunnel, mostly elk and mule deer.",
+      "impact": "The first major wildlife crossing on the I-70 mountain corridor, built for $10.4 million. CDOT expects it, with new fencing, to cut collisions by 90%. Monitoring results haven't been published yet.",
+      "facts": [],
+      "sources": [
+        {
+          "label": "CDOT",
+          "url": "https://www.codot.gov/news/2024/june/cdot-celebrates-delivery-of-first-major-wildlife-crossing-i70-mountain-corridor-genesee"
+        },
+        {
+          "label": "Colorado Parks and Wildlife",
+          "url": "https://cpw.state.co.us/news/06202024/cpw-cdot-celebrate-completion-first-wildlife-crossing-along-i-70-mountain-corridor"
+        }
+      ],
+      "photo": {
+        "src": "/images/featured/i70-genesee.jpg",
+        "author": "Colorado Department of Transportation",
+        "license": "codot.gov",
+        "licenseUrl": "",
+        "sourceUrl": "https://www.codot.gov/projects/i70floydhill/assets/i70-and-genesee-wildlife-underpass.jpg/view",
+        "position": "50% 100%"
+      },
+      "review": [
+        "The copy's fact (bridges built first, passage dug out beneath) wasn't confirmed, so it's left out.",
+        "Photo is from a news or agency page, not an open license; permission to reuse is not confirmed."
+      ]
+    },
+    "way/884173481": {
+      "name": "Trappers Point Wildlife Overpass",
+      "place": "US Highway 191, west of Pinedale, Wyoming, USA",
+      "type": "overpass",
+      "continent": "North America",
+      "yearOpened": "2012",
+      "whyBuilt": "Thousands of pronghorn and mule deer squeeze through this ridge on the Path of the Pronghorn, a migration of more than 150 miles. About 85 collisions happened here every year.",
+      "impact": "Collisions fell about 80% in the first three years. Pronghorn movement across the highway rose more than 300%, and mule deer more than 60%. The project built two overpasses and six underpasses along 12 miles of highway.",
+      "facts": [
+        {
+          "text": "The overpass was designed for pronghorn, which grew up in open country and won't go into a tunnel.",
+          "sourceUrl": "https://wgfd.wyo.gov/About-Us/Wyoming-Wildlife/Articles/Safe-Passage"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Wyoming Game and Fish",
+          "url": "https://wgfd.wyo.gov/About-Us/Wyoming-Wildlife/Articles/Safe-Passage"
+        },
+        {
+          "label": "Pew Charitable Trusts",
+          "url": "https://www.pewtrusts.org/it/trust/archive/spring-2020/wildlife-crossings-can-protect-migrating-animals"
+        }
+      ],
+      "photo": {
+        "src": "/images/featured/trappers-point.jpg",
+        "author": "Wyoming Migration Initiative",
+        "license": "CC BY-ND 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nd/2.0/",
+        "sourceUrl": "https://www.flickr.com/photos/169120689@N03/52051249212/",
+        "position": "50% 100%"
+      },
+      "review": [
+        "Trappers Point photo is CC BY-ND (no derivatives): the file is unedited; the panel's object-cover only crops it on screen."
+      ]
+    },
+    "way/933116373": {
+      "name": "Keechelus Lake Wildlife Overcrossing",
+      "place": "Interstate 90, east of Snoqualmie Pass, Washington, USA",
+      "type": "overpass",
+      "continent": "North America",
+      "yearOpened": "2019",
+      "whyBuilt": "Traffic on I-90 blocks animals moving north and south through the Cascades. This was Washington's first wildlife bridge over a highway: 150 feet wide and planted with forest.",
+      "impact": "The I-90 project's crossings logged their 25,000th safe crossing by the end of 2023, including 7,967 elk and 13,525 deer. Elk crossed this one bridge 1,304 times in 2023 alone.",
+      "facts": [],
+      "sources": [
+        {
+          "label": "WSDOT",
+          "url": "https://wsdot.wa.gov/about/data/gray-notebook/gnbhome/environment/wildlifehabitatconnectivity/fishandwildlifecrossings.htm"
+        },
+        {
+          "label": "Phys.org",
+          "url": "https://phys.org/news/2024-04-washington-safer-wildlife-drivers.html"
+        }
+      ],
+      "photo": {
+        "src": "/images/featured/keechelus-lake.jpg",
+        "author": "WSDOT",
+        "license": "via Northwest Public Broadcasting",
+        "licenseUrl": "",
+        "sourceUrl": "https://www.nwpb.org/nw-news/2022-09-01/animal-crossings-over-and-under-highways-can-save-big-dollars-not-just-lives-says-new-study"
+      },
+      "review": [
+        "The copy's fact (first animal was a coyote) wasn't confirmed, so it's left out.",
+        "Photo is from a news or agency page, not an open license; permission to reuse is not confirmed."
+      ]
+    },
+    "way/877419172": {
+      "name": "Parleys Canyon Wildlife Overpass",
+      "place": "Interstate 80, Summit County, Utah, USA",
+      "type": "overpass",
+      "continent": "North America",
+      "yearOpened": "2018",
+      "whyBuilt": "More than 100 wildlife collisions happened in this canyon in the two years before it opened.",
+      "impact": "97% of mule deer and 100% of moose that approached the bridge crossed it. Cameras recorded at least 34 species from 2020 to 2024, and collisions dropped by up to 77%. A Utah State study expects it to return $15 million in benefits over its lifetime.",
+      "facts": [
+        {
+          "text": "It's unusually narrow for its length, and elk mostly refuse it: just three crossings in about two years of monitoring.",
+          "sourceUrl": "https://digitalcommons.usu.edu/etd2023/433"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Utah State University",
+          "url": "https://www.usu.edu/ilwa/reports/2025/land/1d-evaluating-crossings"
+        },
+        {
+          "label": "KPCW",
+          "url": "https://www.kpcw.org/summit-county/2025-09-17/utah-state-study-shows-summit-county-wildlife-crossing-success"
+        }
+      ],
+      "photo": {
+        "src": "/images/featured/parleys-canyon.jpg",
+        "author": "Kristin Murphy, Deseret News",
+        "license": "via Deseret News",
+        "licenseUrl": "",
+        "sourceUrl": "https://www.deseret.com/2018/12/13/20661208/photos-and-it-came-to-pass-udot-opens-wildlife-crossing-in-parleys-canyon"
+      },
+      "review": [
+        "\"More than 100 collisions in two years\" is from the copy and wasn't separately confirmed.",
+        "Photo is from a news or agency page, not an open license; permission to reuse is not confirmed.",
+        "Parleys photo: Deseret News marks this image as not licensable."
+      ]
+    },
+    "way/430268638": {
+      "name": "Oracle Road Wildlife Crossings",
+      "place": "State Route 77 (Oracle Road), north of Tucson, Arizona, USA",
+      "type": "overpass",
+      "continent": "North America",
+      "yearOpened": "2016",
+      "whyBuilt": "The six-lane road cut the wildlife route between the Tortolita and Santa Catalina Mountains. Voters funded a bridge and a tunnel through a regional transportation tax.",
+      "impact": "In the first five years, cameras recorded more than 12,000 crossings by 20 species using the bridge and the tunnel.",
+      "facts": [
+        {
+          "text": "Local fourth-graders help sort the camera-trap photos.",
+          "sourceUrl": "https://tucson.com/news/local/article_7d81bbd7-03bd-54bf-b762-652d9fc837c2.html"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Arizona Daily Star",
+          "url": "https://tucson.com/news/local/article_7d81bbd7-03bd-54bf-b762-652d9fc837c2.html"
+        },
+        {
+          "label": "Duke Nicholas Institute",
+          "url": "https://nicholasinstitute.duke.edu/project/nature-based-solutions-roadmap/case-study/oracle-road-wildlife-crossings-promoting-habitat"
+        }
+      ],
+      "photo": {
+        "src": "/images/featured/oracle-road-overpass.jpg",
+        "author": "Sonoran Desert Conservation",
+        "license": "sonorandesert.org",
+        "licenseUrl": "",
+        "sourceUrl": "https://www.sonorandesert.org/oracle-road-wildlife-crossings-2/"
+      },
+      "review": [
+        "Photo is from a news or agency page, not an open license; permission to reuse is not confirmed.",
+        "Oracle Road photo: the page gives no photographer for this drone shot."
+      ]
+    },
+    "way/1200654613": {
+      "name": "Nutty Narrows Bridge",
+      "place": "Olympia Way, Longview, Washington, USA",
+      "type": "overpass",
+      "continent": "North America",
+      "yearOpened": "March 19, 1963",
+      "whyBuilt": "Local contractor Amos Peters watched squirrels get hit crossing the street outside his office, so he built them a 60-foot bridge out of aluminum and an old fire hose.",
+      "impact": "It's been rebuilt several times, inspired more squirrel bridges in town, and joined the National Register of Historic Places in 2014.",
+      "facts": [
+        {
+          "text": "The name is a joke on Washington's famous Tacoma Narrows Bridge.",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Nutty_Narrows_Bridge"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Nutty_Narrows_Bridge"
+        },
+        {
+          "label": "Washington State Department of Archaeology & Historic Preservation",
+          "url": "https://dahp.wa.gov/node/6948"
+        }
+      ],
+      "photo": {
+        "src": "/images/featured/nutty-narrows.jpg",
+        "author": "SounderBruce",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nutty_Narrows_Bridge_side_view,_2021_-_02.jpg"
+      },
+      "review": []
+    },
+    "way/391022583": {
+      "name": "Natuurbrug Zanderij Crailoo",
+      "place": "Between Hilversum and Bussum, North Holland, Netherlands",
+      "type": "overpass",
+      "continent": "Europe",
+      "yearOpened": "2006",
+      "whyBuilt": "Roads, a railway and a business park had cut Het Gooi's heaths and forests into isolated pieces. One bridge crosses all of them at once.",
+      "impact": "At 800 meters long, it's often called the world's longest nature bridge. Wageningen University researchers studied how both people and animals use it.",
+      "facts": [
+        {
+          "text": "It also carries a walking path, a bike path and a bridle path. People and animals share it.",
+          "sourceUrl": "https://research.wur.nl/en/publications/het-gebruik-van-natuurbrug-zanderij-crailoo-door-mens-en-dier/"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Wageningen University research",
+          "url": "https://research.wur.nl/en/publications/het-gebruik-van-natuurbrug-zanderij-crailoo-door-mens-en-dier/"
+        },
+        {
+          "label": "Bruggen magazine (Dutch)",
+          "url": "https://www.bruggenstichting.nl/images/bruggen2011/Bruggen-2011-03-natuurlijke-bruggen.pdf"
+        }
+      ],
+      "photo": {
+        "src": "/images/featured/crailoo-aerial.jpg",
+        "author": "Beeldmateriaal Nederland, via PDOK",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceUrl": "https://www.pdok.nl/introductie/-/article/luchtfoto-pdok"
+      },
+      "review": [
+        "Queen Beatrix opening it and the 10 mammal species weren't confirmed, so both are left out."
+      ]
+    },
+    "way/1328592225": {
+      "name": "Wildwissel Woeste Hoeve",
+      "place": "A50 motorway between Arnhem and Apeldoorn, Gelderland, Netherlands",
+      "type": "overpass",
+      "continent": "Europe",
+      "yearOpened": "1988",
+      "whyBuilt": "The new A50 split the Veluwe, the Netherlands' largest nature area, at a known accident hotspot where red deer and wild boar crossed. This 50-meter bridge was built so red deer could keep moving.",
+      "impact": "One of the Netherlands' first two wildlife bridges. Two decades later, a study found wild boar, red deer and red foxes using it often.",
+      "facts": [
+        {
+          "text": "It started a national program: the Netherlands now has dozens of wildlife bridges.",
+          "sourceUrl": "https://www.rijkswaterstaat.nl/en/projects/iconic-structures/ecoduct-woeste-hoeve"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Rijkswaterstaat",
+          "url": "https://www.rijkswaterstaat.nl/en/projects/iconic-structures/ecoduct-woeste-hoeve"
+        },
+        {
+          "label": "Lutra journal, 2008",
+          "url": "https://www.zoogdiervereniging.nl/kennisbank/publicaties/2008/lutra-511renard-et-al2008"
+        }
+      ],
+      "photo": {
+        "src": "/images/featured/woeste-hoeve-aerial.jpg",
+        "author": "Beeldmateriaal Nederland, via PDOK",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceUrl": "https://www.pdok.nl/introductie/-/article/luchtfoto-pdok"
+      },
+      "review": []
+    },
+    "way/200101653": {
+      "name": "Wildwissel Terlet",
+      "place": "A50 motorway near Arnhem, Gelderland, Netherlands",
+      "type": "overpass",
+      "continent": "Europe",
+      "yearOpened": "1988 (some sources say 1989 or 1990)",
+      "whyBuilt": "Built on a historic red deer migration route, alongside Woeste Hoeve, to keep the Veluwe's big game connected across the new motorway.",
+      "impact": null,
+      "facts": [],
+      "sources": [
+        {
+          "label": "Rijkswaterstaat: 30 years of defragmentation",
+          "url": "https://www.rijkswaterstaat.nl/en/news/archive/2025/09/thirty-years-of-defragmentation-from-conference-to-world-wide-network"
+        },
+        {
+          "label": "Wageningen report on Veluwe ecoducts (Dutch)",
+          "url": "https://edepot.wur.nl/391416"
+        }
+      ],
+      "photo": {
+        "src": "/images/featured/terlet-aerial.jpg",
+        "author": "Beeldmateriaal Nederland, via PDOK",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceUrl": "https://www.pdok.nl/introductie/-/article/luchtfoto-pdok"
+      },
+      "review": [
+        "Impact (4,000 deer and boar a year) and the fact (crossed before construction finished) weren't confirmed. Needs a source or stays blank."
+      ]
+    },
+    "way/309907963": {
+      "name": "Natuurbrug Het Groene Woud",
+      "place": "A2 motorway near Best, North Brabant, Netherlands",
+      "type": "overpass",
+      "continent": "Europe",
+      "yearOpened": "2005",
+      "whyBuilt": "The A2 cut straight through Het Groene Woud, a protected national landscape. The bridge was sized for red deer.",
+      "impact": "At 52 meters wide, it was the largest wildlife link in the Netherlands when it opened, built for just over €9 million. Pine martens and badgers use it.",
+      "facts": [
+        {
+          "text": "Green LED lights in its walls tell drivers underneath what the bridge is for.",
+          "sourceUrl": "https://www.bruggenstichting.nl/images/bruggen2011/Bruggen-2011-03-natuurlijke-bruggen.pdf"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Vroege Vogels (Dutch)",
+          "url": "https://www.bnnvara.nl/vroegevogels/artikelen/brede-natuurbrug-over-a2-met-natte-route"
+        },
+        {
+          "label": "Bruggen magazine (Dutch)",
+          "url": "https://www.bruggenstichting.nl/images/bruggen2011/Bruggen-2011-03-natuurlijke-bruggen.pdf"
+        }
+      ],
+      "photo": {
+        "src": "/images/featured/groene-woud-aerial.jpg",
+        "author": "Beeldmateriaal Nederland, via PDOK",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceUrl": "https://www.pdok.nl/introductie/-/article/luchtfoto-pdok"
+      },
+      "review": []
+    },
+    "way/1050622184": {
+      "name": "Ecoduct Hulshorst",
+      "place": "A28 motorway near Hulshorst, Gelderland, Netherlands",
+      "type": "overpass",
+      "continent": "Europe",
+      "yearOpened": "2013",
+      "whyBuilt": "To connect the Veluwe's forests with farmland where red deer can find food in winter.",
+      "impact": "It opened only after the hunting season ended. Letting red deer cross caused a national argument: farmers worried about crop damage, so the province agreed to limit how many deer could cross.",
+      "facts": [
+        {
+          "text": "A bridge with a guest list: the deal allowed no more than eight red deer.",
+          "sourceUrl": "https://www.binnenlandsbestuur.nl/ruimte-en-milieu/justitie/bouw-ecoducten-op-schema"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Binnenlands Bestuur (Dutch)",
+          "url": "https://www.binnenlandsbestuur.nl/ruimte-en-milieu/justitie/bouw-ecoducten-op-schema"
+        },
+        {
+          "label": "Vroege Vogels (Dutch)",
+          "url": "https://www.bnnvara.nl/vroegevogels/artikelen/opening-ecoduct-pas-aan-einde-jachtseizoen"
+        }
+      ],
+      "photo": {
+        "src": "/images/featured/hulshorst-aerial.jpg",
+        "author": "Beeldmateriaal Nederland, via PDOK",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceUrl": "https://www.pdok.nl/introductie/-/article/luchtfoto-pdok"
+      },
+      "review": [
+        "The eight-deer cap was reported, but the article is undated."
+      ]
+    },
+    "way/675529822": {
+      "name": "Natuurbrug Laarderhoogt",
+      "place": "A1 motorway and Naarderstraat near Laren, North Holland, Netherlands",
+      "type": "overpass",
+      "continent": "Europe",
+      "yearOpened": "2015",
+      "whyBuilt": "To link nature areas in Het Gooi, a crowded region where homes and a hospital sit close by.",
+      "impact": "Two linked bridges, about 700 meters long in all, cross the A1 and the Naarderstraat. Researchers recorded seven medium-sized mammal species using it soon after it opened.",
+      "facts": [
+        {
+          "text": "It's a nature bridge in the middle of a suburb, showing crossings can work even where people live close by.",
+          "sourceUrl": "https://www.noord-holland.nl/bestanden/pdf/VNBL_feb2022-Laarderhoogt2.pdf"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Province of North Holland research (Dutch)",
+          "url": "https://www.noord-holland.nl/bestanden/pdf/VNBL_feb2022-Laarderhoogt2.pdf"
+        }
+      ],
+      "photo": {
+        "src": "/images/featured/laarderhoogt-aerial.jpg",
+        "author": "Beeldmateriaal Nederland, via PDOK",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceUrl": "https://www.pdok.nl/introductie/-/article/luchtfoto-pdok"
+      },
+      "review": [
+        "OpenStreetMap tags this as a nature reserve with no bridge tag, so its type is set here by hand."
+      ]
+    },
+    "way/494282010": {
+      "name": "Faunapassage Kootwijkerzand",
+      "place": "A1 motorway near Kootwijk, Veluwe, Gelderland, Netherlands",
+      "type": "overpass",
+      "continent": "Europe",
+      "yearOpened": null,
+      "whyBuilt": "To stop the A1 from splitting the Veluwe, with the shape tuned to red deer, the shyest animal it was built for.",
+      "impact": null,
+      "facts": [
+        {
+          "text": "Seen from above it's shaped like an hourglass, which gently funnels deer toward the crossing.",
+          "sourceUrl": "https://www.zja.nl/en/Ecoduct-Kootwijk"
+        }
+      ],
+      "sources": [
+        {
+          "label": "ZJA Architects",
+          "url": "https://www.zja.nl/en/Ecoduct-Kootwijk"
+        },
+        {
+          "label": "Wageningen report (Dutch)",
+          "url": "https://edepot.wur.nl/391416"
+        }
+      ],
+      "photo": {
+        "src": "/images/featured/kootwijkerzand-aerial.jpg",
+        "author": "Beeldmateriaal Nederland, via PDOK",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceUrl": "https://www.pdok.nl/introductie/-/article/luchtfoto-pdok"
+      },
+      "review": [
+        "Opening year conflicts (1998 vs about 2017) and impact is undocumented. Candidate to swap out."
+      ]
+    },
+    "way/502258427": {
+      "name": "Eco-Link@BKE",
+      "place": "Over the Bukit Timah Expressway, Singapore",
+      "type": "overpass",
+      "continent": "Asia",
+      "yearOpened": "2013",
+      "whyBuilt": "The expressway split Bukit Timah Nature Reserve from Central Catchment Nature Reserve, cutting off animals like the critically endangered Sunda pangolin.",
+      "impact": "Around 100 animal species were recorded using the bridge between 2018 and 2021, 31 of them for the first time. In October 2023, a critically endangered Raffles' banded langur was photographed crossing it.",
+      "facts": [
+        {
+          "text": "The last Raffles' banded langur in Bukit Timah died in 1987, so the 2023 sighting was big news.",
+          "sourceUrl": "https://mothership.sg/2024/04/raffles-banded-langur-using-eco-link-bke/"
+        }
+      ],
+      "sources": [
+        {
+          "label": "NParks",
+          "url": "https://nparks.gov.sg/news/2023/5/new-nparks-initiatives-to-strengthen-ecological-connectivity-and-encourage-community-stewardship-to-further-city-in-nature-vision"
+        },
+        {
+          "label": "Mothership",
+          "url": "https://mothership.sg/2024/04/raffles-banded-langur-using-eco-link-bke/"
+        },
+        {
+          "label": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Eco-Link@BKE"
+        }
+      ],
+      "photo": {
+        "src": "/images/featured/eco-link-bke.jpg",
+        "author": "Jnzl's Photos",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eco-link_@_BKE_(23964533365).jpg"
+      },
+      "review": [
+        "The copy's katydid fact and pangolin numbers weren't confirmed, so they're replaced."
+      ]
+    },
+    "manual/mandai": {
+      "name": "Mandai Wildlife Bridge",
+      "place": "Over Mandai Lake Road, next to Singapore Zoo, Singapore",
+      "type": "overpass",
+      "continent": "Asia",
+      "coordinates": [
+        103.79,
+        1.405
+      ],
+      "yearOpened": "December 6, 2019",
+      "whyBuilt": "Mandai Lake Road split parts of the Central Catchment Nature Reserve, cutting animals off from others of their species.",
+      "impact": "By early 2022, cameras had recorded nearly 70 species using the 140-meter bridge, including Sunda pangolins and lesser mousedeer. Mandai now counts more than 80.",
+      "facts": [
+        {
+          "text": "Sambar deer cross almost every night, and two bucks were caught on camera sparring mid-bridge.",
+          "sourceUrl": "https://www.mandai.com/en/about-mandai/media-centre/nearly-70-species-of-wildlife-observed-using-mandai-wildlife-bridge-since-its-opening-in-2019.html"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Mandai Wildlife Group",
+          "url": "https://www.mandai.com/en/about-mandai/media-centre/nearly-70-species-of-wildlife-observed-using-mandai-wildlife-bridge-since-its-opening-in-2019.html"
+        },
+        {
+          "label": "Mothership",
+          "url": "https://mothership.sg/2022/02/70-species-mandai-wildlife-bridge"
+        }
+      ],
+      "photo": {
+        "src": "/images/featured/mandai-bridge.jpg",
+        "author": "TODAY / Mediacorp",
+        "license": "via CNA",
+        "licenseUrl": "",
+        "sourceUrl": "https://www.channelnewsasia.com/singapore/mandai-wildlife-bridge-rare-sambar-deer-among-nearly-70-species-spotted-using-crossing-5625501"
+      },
+      "review": [
+        "Not in OpenStreetMap. Coordinates are approximate: confirm the exact spot.",
+        "Photo is from a news or agency page, not an open license; permission to reuse is not confirmed.",
+        "Mandai photo: the page gives no photographer; the image file sits in TODAY's (Mediacorp) archive."
+      ]
+    },
+    "way/1280762885": {
+      "name": "Kanakapura Road Elephant Overpass",
+      "place": "Kanakapura Road (National Highway 209), near the Roerich Estate, Bengaluru, Karnataka, India",
+      "type": "overpass",
+      "continent": "Asia",
+      "yearOpened": "2024",
+      "whyBuilt": "After the road was widened to four lanes, elephants moving between Bannerghatta National Park and Savandurga forest had to cross heavy traffic. One was killed by a city bus near the Roerich Estate.",
+      "impact": "Karnataka's first elephant overpass, 40 meters wide and 45 meters long. Use data hasn't been published yet.",
+      "facts": [
+        {
+          "text": "Bannerghatta National Park puts elephants, leopards, dholes and gaur right at the edge of a city of millions.",
+          "sourceUrl": "https://webjosh.com/article/karnataka-s-first-elephant-overpass-on-kanakapura-road-now-operational%C2%A0-1718466685-13316"
+        }
+      ],
+      "sources": [
+        {
+          "label": "The Hindu, via Webjosh",
+          "url": "https://webjosh.com/article/karnataka-s-first-elephant-overpass-on-kanakapura-road-now-operational%C2%A0-1718466685-13316"
+        },
+        {
+          "label": "Deccan Herald",
+          "url": "https://www.deccanherald.com/india/karnataka/bengaluru/jumbo-death-nhai-sitting-on-plan-for-animal-overpass-on-kanakapura-road-1096309.html"
+        }
+      ],
+      "photo": null,
+      "review": [
+        "The year of the bus crash is unconfirmed, so it's left out."
+      ]
+    },
+    "way/848665424": {
+      "name": "Christmas Island Crab Bridge",
+      "place": "Murray Road, Christmas Island, Australia",
+      "type": "overpass",
+      "continent": "Oceania",
+      "yearOpened": null,
+      "whyBuilt": "Every year tens of millions of red crabs cross the island's roads on their way to breed in the sea, and thousands get crushed by cars. Rangers dug underpasses where they could, but one spot was no good for a tunnel, so they built a bridge instead.",
+      "impact": null,
+      "facts": [
+        {
+          "text": "It stands five metres above Murray Road.",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Christmas_Island_red_crab"
+        },
+        {
+          "text": "It has been called the world's only bridge built just for crabs.",
+          "sourceUrl": "https://www.iflscience.com/plants-and-animals/crabs-get-safety-bridge-passage-sea/"
+        },
+        {
+          "text": "At first the crabs barely used it. Once rangers changed the surface, the bridge filled with crabs.",
+          "sourceUrl": "https://www.iflscience.com/plants-and-animals/crabs-get-safety-bridge-passage-sea/"
+        },
+        {
+          "text": "More than 20 kilometres of barriers steer the crabs off the roads and into 31 underpasses.",
+          "sourceUrl": "https://www.iflscience.com/plants-and-animals/crabs-get-safety-bridge-passage-sea/"
+        }
+      ],
+      "sources": [
+        {
+          "label": "IFLScience",
+          "url": "https://www.iflscience.com/plants-and-animals/crabs-get-safety-bridge-passage-sea/"
+        },
+        {
+          "label": "Wikipedia: Christmas Island red crab",
+          "url": "https://en.wikipedia.org/wiki/Christmas_Island_red_crab"
+        },
+        {
+          "label": "Christmas Island National Park",
+          "url": "https://christmasislandnationalpark.gov.au/red-crab-migration/"
+        }
+      ],
+      "photo": {
+        "src": "/images/featured/christmas-island-crab-grid.jpg",
+        "author": "David Stanley",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Open-ended_Grid_(25262933460).jpg"
+      },
+      "review": [
+        "Year opened not documented. IFLScience (December 2015) says only that it was built several years before.",
+        "Confirm OSM way/848665424 (the only wildlife overpass mapped on the island) is the Murray Road crab bridge. Only Wikipedia names Murray Road.",
+        "Impact left blank: no source measures the bridge's effect.",
+        "Photo shows an open-ended road grid and crab fencing, not the bridge itself, and is only 1024 x 768."
+      ]
+    }
+  }
+}

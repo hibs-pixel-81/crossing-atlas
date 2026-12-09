@@ -13,6 +13,27 @@ export const CROSSING_TYPES = [
 
 export type CrossingType = (typeof CROSSING_TYPES)[number];
 
+/**
+ * Types shown on the map, in the order of the Figma filter chips.
+ * "unspecified" crossings stay in the data file but are not plotted.
+ */
+export const MAP_TYPES = ["overpass", "underpass", "culvert", "rope", "bat"] as const;
+
+export type MapType = (typeof MAP_TYPES)[number];
+
+export const TYPE_LABELS: Record<CrossingType, string> = {
+  overpass: "Overpass",
+  underpass: "Underpass",
+  culvert: "Culvert",
+  rope: "Rope",
+  bat: "Bat",
+  unspecified: "Unspecified",
+};
+
+export function isMapType(value: string): value is MapType {
+  return (MAP_TYPES as readonly string[]).includes(value);
+}
+
 export type OsmTags = Record<string, string>;
 
 /** A tag counts as present only if it has a value other than "no". */

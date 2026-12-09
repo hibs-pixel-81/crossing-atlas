@@ -9,6 +9,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import * as countryCoder from "@rapideditor/country-coder";
 import {
   CROSSING_TYPES,
   classifyCrossing,
@@ -16,6 +17,7 @@ import {
   type CrossingType,
   type OsmTags,
 } from "../src/lib/crossing-types.ts";
+import type { Continent } from "../src/lib/continents.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const CACHE_FILE = join(ROOT, "data/.cache/overpass.json");
@@ -68,6 +70,34 @@ async function fetchOverpass(): Promise<OverpassResponse> {
   throw new Error("unreachable");
 }
 
+// UN M49 region codes used by country-coder.
+const M49_CONTINENT: Record<string, Continent> = {
+  "150": "Europe",
+  "142": "Asia",
+  "002": "Africa",
+  "009": "Oceania",
+  "021": "North America", // Northern America
+  "013": "North America", // Central America
+  "029": "North America", // Caribbean
+  "005": "South America",
+};
+
+/**
+ * Continent for a point. Metropolitan France has no M49 group in country-coder's
+ * territory data, so FR falls back to Europe; anything else unmatched (open sea) is null.
+ */
+function continentOf(lon: number, lat: number): Continent | null {
+  const loc: [number, number] = [lon, lat];
+  const feature = countryCoder.feature(loc, { level: "territory" });
+  const groups: string[] = feature?.properties.groups ?? [];
+  for (const code of groups) {
+    const continent = M49_CONTINENT[code];
+    if (continent) return continent;
+  }
+  if (countryCoder.iso1A2Code(loc) === "FR") return "Europe";
+  return null;
+}
+
 const round = (n: number) => Math.round(n * 1e5) / 1e5; // ~1 m precision
 
 async function main() {
@@ -89,6 +119,7 @@ async function main() {
   >;
   let excluded = 0;
   let noPoint = 0;
+  let noContinent = 0;
   const features = [];
 
   for (const el of data.elements) {
@@ -106,10 +137,17 @@ async function main() {
     const type = classifyCrossing(tags);
     counts[type]++;
     const name = tags["name"] ?? tags["name:en"];
+    const continent = continentOf(lon, lat);
+    if (!continent) noContinent++;
     features.push({
       type: "Feature",
       geometry: { type: "Point", coordinates: [round(lon), round(lat)] },
-      properties: { id: `${el.type}/${el.id}`, type, ...(name ? { name } : {}) },
+      properties: {
+        id: `${el.type}/${el.id}`,
+        type,
+        ...(continent ? { continent } : {}),
+        ...(name ? { name } : {}),
+      },
     });
   }
 
@@ -132,6 +170,7 @@ async function main() {
   console.log(`Fetched: ${data.elements.length}`);
   console.log(`Excluded (proposed/construction): ${excluded}`);
   if (noPoint) console.log(`Skipped (no coordinates): ${noPoint}`);
+  if (noContinent) console.log(`No continent (open sea?): ${noContinent}`);
   console.log(`Saved: ${features.length} → data/crossings.geojson\n`);
   for (const t of CROSSING_TYPES) console.log(`  ${t.padEnd(12)} ${counts[t]}`);
   console.log(`  ${"sum".padEnd(12)} ${sum}${sum === features.length ? " ✓" : " ✗ MISMATCH"}`);
