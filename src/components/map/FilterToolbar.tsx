@@ -72,7 +72,7 @@ export function FilterToolbar({
   return (
     <div className="relative">
       <div
-        className={`${FLOAT} flex h-[76px] justify-end overflow-hidden transition-[width] duration-(--duration-enter) ease-enter`}
+        className={`${FLOAT} flex h-14 justify-end overflow-hidden transition-[width] duration-(--duration-enter) ease-enter`}
         style={{ width }}
       >
         <div ref={contentRef} className={`flex h-full w-max shrink-0 items-center ${narrow ? MAX_NARROW : MAX_WIDE}`}>
@@ -83,7 +83,7 @@ export function FilterToolbar({
                 onClick={() => onExpandedChange(false)}
                 aria-label="Close filters"
                 aria-expanded
-                className="press grid size-12 shrink-0 place-items-center rounded-pill text-text-primary transition-state hover:bg-surface-sunken"
+                className="press grid size-11 shrink-0 place-items-center rounded-pill text-text-primary transition-state hover:bg-surface-sunken"
               >
                 <Icon name="close" />
               </button>
@@ -110,7 +110,7 @@ export function FilterToolbar({
                   autoComplete="off"
                   aria-invalid={notFound}
                   aria-describedby={notFound ? `${listId}-error` : undefined}
-                  className="h-14 w-full rounded-pill border border-border-control bg-surface-raised pr-14 pl-6 text-lead transition-state placeholder:font-light placeholder:text-text-placeholder focus:border-accent-default"
+                  className="h-11 w-full rounded-pill border border-border-control bg-surface-raised pr-14 pl-6 text-lead transition-state placeholder:font-light placeholder:text-text-placeholder focus:border-accent-default"
                 />
                 <datalist id={listId}>
                   {CONTINENTS.map((c) => (
@@ -120,7 +120,7 @@ export function FilterToolbar({
                 <button
                   type="submit"
                   aria-label="Search"
-                  className="press absolute top-1/2 right-3 grid size-10 -translate-y-1/2 place-items-center rounded-pill text-text-primary transition-state hover:bg-surface-sunken"
+                  className="press absolute top-1/2 right-1 grid size-9 -translate-y-1/2 place-items-center rounded-pill text-text-primary transition-state hover:bg-surface-sunken"
                 >
                   <Icon name="search" />
                 </button>
@@ -146,7 +146,7 @@ export function FilterToolbar({
               aria-expanded={false}
               className={`press flex h-full items-center px-[15px] text-text-primary transition-state hover:bg-surface-raised ${CONTENT_IN}`}
             >
-              <span className="grid size-12 place-items-center">
+              <span className="grid size-11 place-items-center">
                 <Icon name="menu" />
               </span>
               <span className="flex items-center gap-2 px-2.5 text-lead text-accent-default">
@@ -163,7 +163,7 @@ export function FilterToolbar({
         <p
           id={`${listId}-error`}
           role="alert"
-          className="absolute top-full left-[78px] mt-2 animate-fade-in rounded-card bg-surface-page px-3 py-1 text-chip text-text-secondary shadow-float"
+          className="absolute top-full left-[74px] mt-2 animate-fade-in rounded-card bg-surface-page px-3 py-1 text-chip text-text-secondary shadow-float"
         >
           Try a continent: {CONTINENTS.join(", ")}.
         </p>
