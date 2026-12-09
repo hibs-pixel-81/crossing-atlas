@@ -33,7 +33,7 @@ function TabLink({
       onClick={onClick}
       aria-current={current ? "page" : undefined}
       className={[
-        "relative flex h-12 items-center px-4 text-label font-medium tracking-[0.1px] whitespace-nowrap transition-state",
+        "relative flex h-12 items-center px-4 text-label font-medium tracking-slight whitespace-nowrap transition-state",
         current ? "text-accent-default" : "text-text-primary hover:text-accent-default",
       ].join(" ")}
     >

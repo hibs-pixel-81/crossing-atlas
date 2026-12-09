@@ -18,6 +18,7 @@
   --color-cream-50: #fffcf2;
   --color-ivory-50: #fbfaf7;
   --color-white: #ffffff;
+  --color-black: #000000;
   --color-sage-50: #f2f3f0;
   --color-sage-200: #dcded8;
   --color-sand-200: #e5dbcb;
@@ -28,6 +29,12 @@
   --color-ink-800: #272d26;
   --color-ink-900: #1c1f1a;
   --color-ink-950: #151914;
+  --color-neutral-500: #6d6d6d;
+  --color-neutral-900: #141414;
+  --color-neutral-950: #181818;
+  --color-slate-400: #7b7f86;
+  --color-slate-700: #49454f;
+  --color-tan-300: #cfb893;
   --color-teal-400: #18f1c9;
   --color-yellow-400: #f8fc00;
   --color-pink-300: #fb82c5;
@@ -44,6 +51,13 @@
   --color-text-primary: var(--color-ink-900);
   --color-text-secondary: var(--color-sage-700);
   --color-text-inverse: var(--color-white);
+  --color-text-display: var(--color-ink-950); /* large headlines set on the page surface */
+  --color-text-muted: var(--color-slate-700); /* card descriptions */
+  --color-text-subtle: var(--color-neutral-500); /* tooltip location line */
+  --color-text-value: var(--color-slate-400); /* tooltip fact values */
+  --color-text-numeral: var(--color-tan-300); /* decorative species count on animal cards */
+  --color-text-card-title: var(--color-neutral-900);
+  --color-surface-photo: var(--color-neutral-950); /* behind a photo while it loads */
   --color-border-default: var(--color-sage-200);
   --color-border-control: var(--color-sand-200); /* pills and the search field */
   --color-text-placeholder: #b6b6b6; /* search field placeholder */
@@ -64,6 +78,7 @@
 
   /* Layout */
   --spacing-margin: 80px;
+  --spacing-gutter: 50px; /* intro slides' left and right text inset */
   --spacing-section-gap: 96px;
   --spacing-panel: 550px;
   --spacing-target-min: 44px;
@@ -76,10 +91,14 @@
   --radius-tab: 16px;
   --radius-toolbar: 52px;
   --radius-pill: 9999px;
+  --radius-data-card: 17px;
+  --radius-animal-card: 18.2px;
 
   /* Elevation (Figma drop shadows on panel, menu and toolbar) */
   --shadow-panel: 0 2px 6px 2px rgb(0 0 0 / 0.15), 0 1px 2px 0 rgb(0 0 0 / 0.3);
   --shadow-float: 0 4px 8px 3px rgb(0 0 0 / 0.15), 0 1px 3px 0 rgb(0 0 0 / 0.3);
+  /* The panel shadow at the animal card's 1.3x scale. */
+  --shadow-animal-card: 0 2.6px 7.8px 2.6px rgb(0 0 0 / 0.15), 0 1.3px 2.6px 0 rgb(0 0 0 / 0.3);
 
   /*
    * Motion (picked in the motion picker, 2026-12-05): the Gentle preset.
@@ -118,12 +137,20 @@
   --text-stat--line-height: 0.85;
   --text-display-xl: 90px;
   --text-display-xl--line-height: 1;
+  --text-numeral: 166.4px;
+  --text-numeral--line-height: 1;
+  --text-headline: 84px;
+  --text-headline--line-height: 1;
   --text-display-lg: 65px;
   --text-display-lg--line-height: 1;
+  --text-figure: 64px;
+  --text-figure--line-height: 1;
   --text-logo: 38px;
   --text-logo--line-height: 37px;
   --text-heading: 32px;
   --text-heading--line-height: 32px;
+  --text-card-title: 26px;
+  --text-card-title--line-height: 28.6px;
   --text-title: 25px;
   --text-title--line-height: 28px;
   --text-section: 22px;
@@ -136,8 +163,13 @@
   --text-lead--line-height: 1.1;
   --text-body: 16px;
   --text-body--line-height: 1.5;
+  --text-card-body: 16px;
+  --text-card-body--line-height: 1.1;
+  --text-card-body--letter-spacing: 0.1px;
   --text-label: 14px;
   --text-label--line-height: 20px;
+  --text-caption: 14.3px;
+  --text-caption--line-height: 1;
   --text-data: 13px;
   --text-data--line-height: 1;
   --text-chip: 12px;
@@ -145,6 +177,9 @@
   --text-eyebrow: 11px;
   --text-eyebrow--line-height: 1;
   --text-eyebrow--letter-spacing: 0.06em;
+
+  /* Letter spacing: Figma's 0.1px on lead text and nav labels. */
+  --tracking-slight: 0.1px;
 }
 
 @layer base {
@@ -181,9 +216,9 @@
   border-radius: 5px;
   background: linear-gradient(
     163.2deg,
-    rgb(255 252 242 / 0.87) 15.9%,
-    rgb(255 252 242 / 0.52) 59.8%,
-    rgb(255 252 242 / 0.4) 103.3%
+    rgb(from var(--color-cream-50) r g b / 0.87) 15.9%,
+    rgb(from var(--color-cream-50) r g b / 0.52) 59.8%,
+    rgb(from var(--color-cream-50) r g b / 0.4) 103.3%
   );
   -webkit-backdrop-filter: blur(50px);
   backdrop-filter: blur(50px);
@@ -204,12 +239,12 @@
   font-size: 20px;
   line-height: 1.1;
   font-weight: var(--font-weight-medium);
-  color: #000;
+  color: var(--color-black);
 }
 .atlas-tooltip__location {
   font-size: 16px;
   line-height: 1.2;
-  color: #6d6d6d;
+  color: var(--color-text-subtle);
 }
 .atlas-tooltip__facts {
   display: flex;
@@ -230,7 +265,7 @@
   color: var(--color-text-primary);
 }
 .atlas-tooltip__value {
-  color: #7b7f86;
+  color: var(--color-text-value);
 }
 .atlas-tooltip__button {
   height: 44px;

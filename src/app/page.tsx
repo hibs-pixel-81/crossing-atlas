@@ -148,9 +148,9 @@ const slides: Slide[] = [
     section: "numbers",
     content: (
       <PhotoSlide photo={PHOTOS.numbers} scrim={SCRIMS.numbers}>
-        <div className="flex max-w-[1142px] flex-col gap-[30px]">
+        <div className="flex max-w-[1142px] flex-col gap-7.5">
           <h2 className="font-display text-display-xl">{mapped} Crossings on the map.</h2>
-          <div className="flex flex-col gap-[22px] text-lead tracking-[0.1px]">
+          <div className="flex flex-col gap-5.5 text-lead tracking-slight">
             <p>
               That&apos;s how many wildlife crossings volunteers have mapped in OpenStreetMap so far. 89% are in
               Europe, where countries like the Netherlands have been building wildlife crossings since the 1980s. The
@@ -178,12 +178,12 @@ const slides: Slide[] = [
             }}
           />
         </div>
-        <h2 className="absolute top-[18.8%] left-[50px] max-w-[1054px] font-display text-[84px] leading-none text-[#151914]">
+        <h2 className="absolute top-[18.8%] left-gutter max-w-[1054px] font-display text-headline text-text-display">
           {SPECIES_COUNT} Species. Built for safety. Built for survival.
         </h2>
         <AnimalGroupRail
           text={
-            <p className="text-lead tracking-[0.1px]">
+            <p className="text-lead tracking-slight">
               US drivers hit 1 to 2 million large animals every year. Roads also split animal populations into smaller
               groups that slowly lose the genetic variety they need to stay healthy. Crossings fix both.{" "}
               <strong className="font-bold">

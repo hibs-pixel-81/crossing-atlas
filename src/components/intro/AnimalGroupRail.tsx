@@ -26,13 +26,13 @@ export function AnimalGroupRail({ text, children }: AnimalGroupRailProps) {
 
   return (
     <>
-      <div ref={textRef} className="absolute top-[69%] left-[50px] max-w-[522px]">
+      <div ref={textRef} className="absolute top-[69%] left-gutter max-w-[522px]">
         {text}
       </div>
       <ul
         aria-label="Animal groups crossings were built for"
         onScroll={handleScroll}
-        className="absolute inset-x-0 top-[39.8%] flex gap-[35px] overflow-x-auto overscroll-x-contain pt-1 pr-[50px] pb-4 pl-[622px] [scrollbar-width:none]"
+        className="absolute inset-x-0 top-[39.8%] flex gap-[35px] overflow-x-auto overscroll-x-contain pt-1 pr-gutter pb-4 pl-[622px] [scrollbar-width:none]"
       >
         {children}
       </ul>

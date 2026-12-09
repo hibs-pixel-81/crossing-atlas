@@ -33,7 +33,7 @@ type PhotoSlideProps = {
 /** A full-bleed photo slide with text over a blurred bottom scrim (Figma: Photos section). */
 export function PhotoSlide({ photo, scrim, children }: PhotoSlideProps) {
   return (
-    <div className="relative flex h-full flex-col justify-end bg-[#181818] text-text-inverse">
+    <div className="relative flex h-full flex-col justify-end bg-surface-photo text-text-inverse">
       {photo && (
         <Image src={photo.src} alt={photo.alt} fill priority sizes="100vw" className="object-cover" />
       )}
@@ -61,7 +61,7 @@ export function PhotoSlide({ photo, scrim, children }: PhotoSlideProps) {
         <p className="absolute top-9 right-9 text-eyebrow text-text-inverse/90 italic">{photo.credit}</p>
       )}
       {/* Each slide sets its own text widths, from its Figma frame. */}
-      <div className="relative flex flex-col gap-8 px-[50px] pb-[150px]">{children}</div>
+      <div className="relative flex flex-col gap-8 px-gutter pb-[150px]">{children}</div>
     </div>
   );
 }

@@ -11,10 +11,10 @@ type DataCardProps = {
  */
 export function DataCard({ number, title, body }: DataCardProps) {
   return (
-    <li className="flex flex-col gap-2.5 rounded-[17px] bg-surface-sunken p-[25px] text-text-primary shadow-[0_2px_6px_2px_rgb(0_0_0/0.15),0_1px_2px_rgb(0_0_0/0.3)]">
-      <p className="font-display text-[64px] leading-none">{number}</p>
-      <h3 className="text-[16px] leading-[1.1] font-medium tracking-[0.1px]">{title}</h3>
-      <p className="text-[16px] leading-[1.1] tracking-[0.1px]">{body}</p>
+    <li className="flex flex-col gap-2.5 rounded-data-card bg-surface-sunken p-6.25 text-text-primary shadow-panel">
+      <p className="font-display text-figure">{number}</p>
+      <h3 className="text-card-body font-medium">{title}</h3>
+      <p className="text-card-body">{body}</p>
     </li>
   );
 }
